@@ -109,65 +109,46 @@ export default function Home() {
       {/* Our Technologies */}
       <PageWrapper>
         <section className="px-6 py-32 max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-8">
-            Our <span className="text-cyan-400">Core Technologies</span>
+          <h2 className="text-4xl font-bold mb-6">
+            Our <span className="text-cyan-400">Technologies</span>
           </h2>
-          <p className="text-gray-400 mb-12 max-w-3xl mx-auto">
-            We focus on building powerful <strong>AI Automations</strong>,
-            intelligent <strong>AI Agents</strong>, and scalable{" "}
-            <strong>CRM Automations</strong> using trusted workflow platforms
-            like <strong>Zapier</strong>. We also leverage modern development
-            stacks for robust solutions.
+
+          <p className="text-gray-400 mb-16 max-w-3xl mx-auto">
+            We build reliable AI automation systems using modern technologies
+            that scale with your business.
           </p>
 
-          {/* Priority AI / Automation */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-16 justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
             {[
-              {
-                name: "AI Automations",
-                logo: "https://img.icons8.com/ios-filled/100/00ffff/artificial-intelligence.png",
-              },
-              {
-                name: "AI Agents",
-                logo: "https://img.icons8.com/ios-filled/100/00ffff/robot.png",
-              },
               {
                 name: "Zapier",
                 logo: "https://cdn.worldvectorlogo.com/logos/zapier.svg",
               },
-            ].map((tech, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center gap-4 bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-cyan-500/10 transition relative overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/0 via-purple-600/10 to-blue-500/0 blur-2xl opacity-0 hover:opacity-30 transition" />
-                <img
-                  src={tech.logo}
-                  alt={tech.name}
-                  className="h-20 w-20 object-contain z-10"
-                />
-                <span className="text-lg font-semibold text-gray-100 z-10">
-                  {tech.name}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Supporting Tech Stack */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-10 justify-items-center">
-            {[
               {
                 name: "React",
                 logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
+              },
+              {
+                name: "Next.js",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg",
               },
               {
                 name: "Node.js",
                 logo: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg",
               },
               {
-                name: "Next.js",
-                logo: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg",
+                name: "Python",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg",
               },
+              {
+                name: "C++",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg",
+              },
+              {
+                name: "PostgreSQL",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg",
+              },
+
               {
                 name: "MongoDB",
                 logo: "https://webassets.mongodb.com/_com_assets/cms/mongodb_logo1-76twgcu2dm.png",
@@ -175,17 +156,20 @@ export default function Home() {
             ].map((tech, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center gap-3 bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-cyan-500/10 transition"
+                className="flex flex-col items-center justify-center gap-4
+          bg-white/5 border border-white/10 rounded-2xl
+          p-8 min-h-[170px]
+          hover:border-cyan-400/40 hover:bg-cyan-500/5
+          transition"
               >
-                {tech.logo && (
-                  <img
-                    src={tech.logo}
-                    alt={tech.name}
-                    className="h-16 w-16 object-contain"
-                  />
-                )}
-
-                <span className="text-gray-200 font-semibold">{tech.name}</span>
+                <img
+                  src={tech.logo}
+                  alt={tech.name}
+                  className="h-14 w-14 object-contain"
+                />
+                <span className="text-gray-200 font-semibold text-sm">
+                  {tech.name}
+                </span>
               </div>
             ))}
           </div>

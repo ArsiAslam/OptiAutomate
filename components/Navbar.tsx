@@ -23,7 +23,7 @@ export default function Navbar() {
           <Link href="/services" className="hover:text-cyan-400 transition">
             Services
           </Link>
-          <Link href="/contact" className="hover:text-cyan-400 transition">
+          <Link href="/contact" className=" text-orange-400">
             Contact
           </Link>
         </div>
