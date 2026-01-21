@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const res = await fetch(
-      "https://script.google.com/macros/s/AKfycbwV2cMoPGvCYKQFXRg0Cmkvqnq6cKkXeCzYVHKKMTmCk1vxBYW70EfA4S0RuotjCiM/exec", // Replace with your Apps Script Web App URL
+      "https://script.google.com/macros/s/AKfycbwxMkj5AwUoKgZEwr_wNy_8LCiCX7JUnEDvs9E9qbiotyWH0gN1AfnKUg_lTu6UOfhC/exec",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -15,12 +15,12 @@ export async function POST(req: NextRequest) {
 
     const data = await res.json();
 
-    if (data.result === "success") {
+    if (res.ok && data.success) {
       return NextResponse.json({ success: true });
-    } else {
-      return NextResponse.json({ success: false, error: data.error });
     }
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message });
+
+    return NextResponse.json({ success: false });
+  } catch (error) {
+    return NextResponse.json({ success: false });
   }
 }
