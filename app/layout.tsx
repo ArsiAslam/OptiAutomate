@@ -20,7 +20,7 @@ export default function RootLayout({
           <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8 text-gray-400 text-sm">
             <div>
               <h3 className="text-white font-semibold mb-3">
-                Opti<span className="text-cyan-400">Automate</span>
+                Opti<span className="text-cyan-400">Autom8</span>
               </h3>
               <p>
                 Building intelligent automation systems for the future of

@@ -9,25 +9,22 @@ export default function Contact() {
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
-    name: "",
-    businessEmail: "",
+    firstname: "",
+    lastname: "",
+    businessemail: "",
+    company: "",
+    jobtitle: "",
     phone: "",
-    country: "Pakistan",
+    country: "Pakistan (+92)",
+    projecttype: "",
+    budget: "",
     message: "",
   });
 
-  const countries = [
-    { name: "Pakistan", code: "+92" },
-    { name: "India", code: "+91" },
-    { name: "United States", code: "+1" },
-    { name: "United Kingdom", code: "+44" },
-    { name: "Canada", code: "+1" },
-    { name: "Australia", code: "+61" },
-    { name: "UAE", code: "+971" },
-  ];
-
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -35,8 +32,8 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setSuccess(false);
     setError("");
+    setSuccess(false);
 
     try {
       const res = await fetch("/api/contact", {
@@ -47,13 +44,18 @@ export default function Contact() {
 
       const data = await res.json();
 
-      if (res.ok && data.success) {
+      if (res.ok && data.success === true) {
         setSuccess(true);
         setFormData({
-          name: "",
-          businessEmail: "",
+          firstname: "",
+          lastname: "",
+          businessemail: "",
+          company: "",
+          jobtitle: "",
           phone: "",
-          country: "Pakistan",
+          country: "Pakistan (+92)",
+          projecttype: "",
+          budget: "",
           message: "",
         });
       } else {
@@ -69,63 +71,88 @@ export default function Contact() {
   return (
     <PageWrapper>
       <section
-        className="relative px-6 py-32 flex justify-center items-center"
+        className="relative min-h-screen flex items-center justify-center px-6 py-28"
         style={{
           backgroundImage:
-            "linear-gradient(to bottom, rgba(2,6,23,0.9), rgba(2,6,23,0.95)), url('/images/contact-bg.jpg')",
+            "linear-gradient(to bottom, rgba(2,6,23,0.9), rgba(2,6,23,0.95)), url('/picture/contact.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
         <div className="max-w-5xl w-full relative z-10">
+          {/* Header */}
           <div className="text-center mb-10">
             <h1 className="text-3xl md:text-4xl font-bold text-white">
               Contact <span className="text-cyan-400">Us</span>
             </h1>
             <p className="text-gray-300 mt-2">
-              Have a project idea? Let’s automate it with AI.
+              Tell us about your project and business needs
             </p>
           </div>
 
+          {/* Form */}
           <form
             onSubmit={handleSubmit}
             className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
+                name="firstname"
+                placeholder="First Name"
+                value={formData.firstname}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/20 text-white outline-none focus:border-cyan-400"
+                className="input"
+              />
+              <input
+                name="lastname"
+                placeholder="Last Name"
+                value={formData.lastname}
+                onChange={handleChange}
+                required
+                className="input"
               />
 
               <input
-                name="businessEmail"
+                name="businessemail"
                 type="email"
                 placeholder="Business Email"
-                value={formData.businessEmail}
+                value={formData.businessemail}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/20 text-white outline-none focus:border-cyan-400"
+                className="input"
+              />
+              <input
+                name="company"
+                placeholder="Company Name"
+                value={formData.company}
+                onChange={handleChange}
+                className="input"
               />
 
-              <div className="flex rounded-xl overflow-hidden border border-white/20 bg-black/60 md:col-span-1">
-                <select
-                  value={formData.country}
-                  onChange={(e) =>
-                    setFormData({ ...formData, country: e.target.value })
-                  }
-                  className="px-4 bg-black/80 text-white outline-none border-r border-white/20"
-                >
-                  {countries.map((c) => (
-                    <option key={c.name} value={c.name}>
-                      {c.name} {c.code}
-                    </option>
-                  ))}
-                </select>
+              <input
+                name="jobtitle"
+                placeholder="Job Title"
+                value={formData.jobtitle}
+                onChange={handleChange}
+                className="input"
+              />
 
+              {/* Country + Phone */}
+              <div className="flex rounded-xl overflow-hidden border border-white/20 bg-black/60">
+                <select
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  className="px-4 bg-black/80 text-gray-200 outline-none border-r border-white/20"
+                >
+                  <option>Pakistan (+92)</option>
+                  <option>India (+91)</option>
+                  <option>UAE (+971)</option>
+                  <option>USA (+1)</option>
+                  <option>UK (+44)</option>
+                  <option>Canada (+1)</option>
+                </select>
                 <input
                   name="phone"
                   type="tel"
@@ -137,17 +164,46 @@ export default function Contact() {
                 />
               </div>
 
+              <select
+                name="projecttype"
+                value={formData.projecttype}
+                onChange={handleChange}
+                required
+                className="input text-gray-300"
+              >
+                <option value="">Project Type</option>
+                <option>AI Automation</option>
+                <option>CRM Automation</option>
+                <option>Web Application</option>
+                <option>API Integration</option>
+                <option>Custom Solution</option>
+              </select>
+
+              <select
+                name="budget"
+                value={formData.budget}
+                onChange={handleChange}
+                className="input text-gray-300"
+              >
+                <option value="">Estimated Budget</option>
+                <option>Under $1,000</option>
+                <option>$1,000 – $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>$10,000+</option>
+              </select>
+
               <textarea
                 name="message"
-                placeholder="Your Message"
+                placeholder="Briefly describe your requirements"
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
                 required
-                className="md:col-span-2 px-4 py-3 rounded-xl bg-black/60 border border-white/20 text-white outline-none focus:border-cyan-400 resize-none"
+                className="md:col-span-2 input resize-none"
               />
             </div>
 
+            {/* Submit */}
             <div className="flex flex-col items-center mt-6">
               <button
                 disabled={loading}
@@ -159,7 +215,7 @@ export default function Contact() {
 
               {success && (
                 <p className="text-green-400 text-sm mt-3">
-                  Message sent successfully!
+                  ✅ Message sent successfully. Our team will contact you soon.
                 </p>
               )}
 
@@ -167,6 +223,25 @@ export default function Contact() {
             </div>
           </form>
         </div>
+
+        {/* Input styles */}
+        <style jsx>{`
+          .input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+          }
+          .input::placeholder {
+            color: #9ca3af;
+          }
+          .input:focus {
+            border-color: #22d3ee;
+          }
+        `}</style>
       </section>
     </PageWrapper>
   );

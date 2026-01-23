@@ -32,6 +32,21 @@ export default function Services() {
       desc: "Tailored AI models and automation strategies for unique business challenges.",
       icon: "https://img.icons8.com/ios-filled/80/00ffff/settings.png",
     },
+    {
+      title: "AI Chatbots & Assistants",
+      desc: "Smart AI chatbots for support, sales, and internal automation.",
+      icon: "https://img.icons8.com/ios-filled/80/00ffff/chat.png",
+    },
+    {
+      title: "Custom Automation Dashboards",
+      desc: "Centralized dashboards to monitor and control all automations.",
+      icon: "https://img.icons8.com/ios-filled/80/00ffff/dashboard.png",
+    },
+    {
+      title: "Custom Websites & Web Apps",
+      desc: "High-performance, AI-powered websites and web applications.",
+      icon: "https://img.icons8.com/ios-filled/80/00ffff/domain.png",
+    },
   ];
 
   return (

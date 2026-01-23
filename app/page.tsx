@@ -25,7 +25,7 @@ export default function Home() {
           {/* Content */}
           <div className="relative z-10 max-w-3xl">
             <h1 className="text-5xl md:text-7xl font-bold">
-              Opti<span className="text-cyan-400">Automate</span>
+              Opti<span className="text-cyan-400">Autom8</span>
             </h1>
 
             <p className="mt-6 text-gray-300 text-lg">
