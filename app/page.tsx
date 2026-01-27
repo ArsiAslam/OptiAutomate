@@ -56,6 +56,12 @@ export default function Home() {
               >
                 Contact Us
               </Link>
+              <Link
+                href="/projects"
+                className="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl border border-gray-300/50 dark:border-white/30 bg-white/5 dark:bg-white/5 backdrop-blur-sm hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-300 text-base sm:text-lg font-medium"
+              >
+                Our Projects
+              </Link>
             </div>
           </div>
         </section>
