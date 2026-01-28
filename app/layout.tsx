@@ -32,10 +32,7 @@ export default function RootLayout({
               <h4 className="text-white font-semibold mb-3">Pages</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link
-                    href="/"
-                    className="hover:text-cyan-400 transition"
-                  >
+                  <Link href="/" className="hover:text-cyan-400 transition">
                     Home
                   </Link>
                 </li>
