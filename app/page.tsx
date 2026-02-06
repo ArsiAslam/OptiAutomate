@@ -221,7 +221,7 @@ export default function Home() {
 
           {/* Content */}
           <div className="relative z-10 max-w-3xl mx-auto w-full px-4 pt-16 md:pt-0">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight animate-fade-in-up">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-orange-500 animate-fade-in-up">
               Opti
               <span className="text-cyan-500 dark:text-cyan-400 inline-block animate-pulse-glow">
                 Autom8
